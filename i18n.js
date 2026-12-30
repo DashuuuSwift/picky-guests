@@ -1,0 +1,125 @@
+// Язык и настройки. Ключ перевода — русская строка; если перевода нет, останется русский текст.
+// {0}, {1} — подстановки. Новую строку в игре пиши как tr('…') и добавь её в EN.
+(function (root) {
+  const EN = {
+    'Номер игрока: {0}': 'Player number: {0}', 'Номер скопирован': 'Number copied', 'Политика конфиденциальности': 'Privacy policy',
+    // попытки и пауза
+    'Кухня отдыхает': 'Kitchen break', 'Кухня снова открыта': "We're open again", 'Попытки закончились. Новые будут через': 'No tries left. New ones in', 'ч': 'h', 'мин': 'min', 'сек': 'sec', 'Подожду': "I'll wait", 'За стол': "Let's eat",
+    'Осталась {0}': '{0} left', 'Осталось {0}': '{0} left', 'Потом кухня отдохнёт': 'Then a kitchen break', 'Попыток: {0}': 'Tries: {0}', 'Пройденные вечера открыты': 'Finished dinners are open',
+    // стартовый экран, окна
+    'Ход {0}': 'Move {0}', 'Вечер {0}': 'Dinner {0}',
+    'Picky Guests': 'Picky Guests', 
+    'С советом дают не больше двух звёзд.': 'With a hint you get two stars at most.', '{0}, быстрее нельзя!': "{0}, can't be faster!", 'У тебя {0}. Три звезды дают за {1}.': 'You used {0}. Three stars need {1}.', 'Ход {0} из {1}': 'Move {0} of {1}', 'Звёзд: {0} из 3': 'Stars: {0} of 3',
+    'Часть {0}': 'Part {0}', 'Знакомство': 'The guests', 'Полный стол': 'Full table', 'Пересадка': 'New seats', 'Начать': 'Start', 'трудный': 'hard', 'Сначала пройди вечер {0}': 'Finish dinner {0} first', 'Вечер {0}, закрыт': 'Dinner {0}, locked', 'Все вечера пройдены!': 'All dinners complete!', 
+    
+    'Стол с гостями': 'Table with guests',
+    'Все сыты!': 'Everyone is full!', 'Ещё раз': 'Again', 'Вернуть ход': 'Undo move', 'Заново': 'Restart', 'На карту': 'Map',
+    'Настройки': 'Settings', 'Язык': 'Language', 'Звук': 'Sound', 'Включён': 'On', 'Выключен': 'Off', 'Готово': 'Done', 'Для теста: открыть все вечера': 'For testing: unlock all dinners', 'Да': 'Yes', 'Нет': 'No', 'тест': 'test', 'Тест: вечер не засчитан': 'Test: dinner not counted',
+    // статистика
+    'Сегодня два Дедушки. Каждому нужен последний кусок.': 'Two Grandpas tonight. Each one needs a last piece.', 'Дедушка хочет два куска, и оба последние.': 'Grandpa wants two pieces, and both must be the last ones.', 'Теперь за столом пятеро. Следи, на ком закончится блюдо.': 'Five at the table now. Watch who gets the last piece.',
+    'Сегодня два блюда. Остаток можно подать ещё раз.': 'Two dishes tonight. You can serve leftovers again.', 'Скромница не берёт последний кусок. Оставь его другим.': 'Miss Shy never takes the last piece. Leave it to the others.', 'Начинай с того, кто ещё голоден.': 'Start with someone who is still hungry.', 'Скромниц две, и последний кусок не возьмёт ни одна.': 'There are two Miss Shys, and neither takes the last piece.', 'Сноб сегодня голоден: хочет три куска.': 'The Snob is hungry tonight: he wants three pieces.', 'Бабушки сегодня нет. Последний кусок возьмёт не каждый.': 'No Granny tonight. Not everyone will take the last piece.', 'Трудный вечер: блюд четыре. Не копи остатки внизу.': "Hard dinner: four dishes. Don't pile up leftovers below.", 'Можно подсмотреть, как ты играешь?': 'Can we peek at how you play?', 'Это поможет нам стать лучше.': 'It will help us get better.', 'Записываем ходы, случайный номер игрока и модель телефона. Имя и почту не собираем.': 'We record your moves, a random player number and your phone model. No name or email.',
+    'Накорми гостей!': 'Feed the guests!', 'Все пришли голодные.': 'Everyone came hungry.', 'Сделай так, чтобы наелся каждый.': 'Make sure they all get enough.', 'Передай дальше!': 'Pass it on!', 'Выбери, кто возьмёт первым,': 'Pick who goes first,', 'и блюдо пойдёт по кругу.': 'and the dish goes around.', 'Учти привычки!': 'Learn their habits!', 'Каждый гость ест по-своему.': 'Every guest eats differently.', 'Привычка написана на табличке.': 'The habit is on the name tag.', 'Играть!': 'Play!', 'Пропустить': 'Skip',
+    'По рукам?': 'Deal?', 
+    'Можно': 'Sure', 'Не надо': 'No thanks', 'Статистика': 'Play stats', 'Отправлять': 'Send',
+    // гости
+    'Бабушка': 'Granny', 'берёт всегда': 'always takes one', 'Всегда берёт одну порцию': 'Always takes one piece',
+    'Скромница': 'Miss Shy', 'не берёт последний': 'never the last one', 'Берёт, но никогда не возьмёт последний кусок': 'Takes one, but never the last piece',
+    'Сноб': 'Snob', 'берёт только первым': 'only if first', 'Берёт, только если до него никто не взял': 'Takes one only if nobody took before him',
+    'Подражатель': 'Copycat', 'если взял сосед': 'if neighbor took', 'Берёт, только если взял сосед прямо перед ним': 'Takes one only if the guest right before him took',
+    'Обжора': 'Big Eater', 'берёт до двух': 'takes up to two', 'Берёт две порции, а если осталась одна, то одну': 'Takes two pieces, or one if only one is left',
+    'Бунтарка': 'Rebel', 'если сосед не взял': "if neighbor didn't", 'Берёт, только если сосед прямо перед ней НЕ взял': 'Takes one only if the guest right before her did NOT take',
+    'Начать с гостя {0}. {1}. Хочет: {2}': 'Start with {0}. {1}. Wants: {2}', 'Начать с гостя {0}. {1}. Больше не хочет': 'Start with {0}. {1}. Is full',
+    'хочет': 'wants', 'сыт': 'full', 'сыта': 'full',
+    'Последний? Нет-нет': 'The last one? No!', 'Я не первый!': "I'm not first!", 'Сосед не взял': "Neighbor didn't", 'Как сосед? Нет!': 'Same as them? No!', 'Я уже сыта': "I'm full", 'Я уже сыт': "I'm full",
+    // стол
+    "Дедушка": "Grandpa", "берёт последний": "only the last piece", "Берёт только последний кусок": "Takes only the last piece", "Жду последний!": "I'll wait for the last!", "Дедушка берёт только последний кусок: доведи блюдо до него.": "Grandpa takes only the last piece: make the dish end at him.", "Пока кусков много, не берёт": "Waits while there are many pieces", "Берёт последний кусок": "Takes the last piece", "Начать всё сначала": "Reset all progress", "Точно? Нажми ещё раз": "Sure? Tap again", "пройден": "done", "Нажми на гостя, с которого начать. Блюдо пойдёт по кругу.": "Tap a guest to start with. The dish goes around the table.", 'Сегодня два блюда. Скромницы не возьмут последний кусок.': 'Two dishes tonight. Miss Shy never takes the last piece.', "Дедушке нужны последние куски. Считай, на ком закончится блюдо.": "Grandpa needs last pieces. Count where the dish will end.", "Трудный вечер: два Подражателя, и обоим нужен сосед.": "Hard dinner: two Copycats, and both need the right neighbor.", "Первое блюдо несладкое. Накорми им остальных.": "The first dish is not sweet. Feed the others with it.", "Большой ужин: шесть мест, и ещё Скромница ждёт у двери.": "Big dinner: six seats, and Miss Shy waits at the door.", "Два Сладкоежки, а последнее блюдо несладкое.": "Two Sweet Tooths, and the last dish is not sweet.", "Сладкоежка у двери ждёт последних блюд.": "The Sweet Tooth at the door waits for the last dishes.", "Дедушку выгодно сажать туда, где блюдо закончится.": "Seat Grandpa where the dish will end.", "Передышка. Сладкое только первое, не упусти.": "A breather. Only the first dish is sweet, do not miss it.", "Сегодня четыре блюда. Не копи остатки внизу.": "Four dishes tonight. Do not let leftovers pile up.",
+    'Вечер': 'Dinner', 'Ходов': 'Moves', 'если {0}': 'in {0}', 'Начать уровень заново': 'Restart this dinner',
+    'Блюдо, {0}': 'Dish, {0}', 'Блюдо, {0}, выбрано': 'Dish, {0}, selected', 'на столе': 'on table', 'выбрать': 'choose', 'подаём': 'serving',
+    'больше блюд не будет': 'no more dishes', 'Готовится': 'Cooking', 'Кухня пуста': 'Kitchen empty', 'по блюду за ход': 'one per move', 'Кухня: ещё принесут {0}': 'Kitchen: {0} more to come', 'У двери': 'Waiting', 'Ждёт': 'Waiting', 'Ждут': 'Waiting',
+    'От этого ничего не изменится.': 'That changes nothing.',
+    'Гости пересели. Меняй места ещё или подавай блюдо.': 'Everyone moved over. Change seats again or serve the dish.', 'Гость вернулся на своё место.': 'The guest went back.', 
+    'Гости сидят, как в прошлый раз. Меняй места или подавай блюдо.': 'Guests kept their last seats. Move them or serve the dish.', 
+    'Новое! Зажми гостя и перетащи на другое место.': 'New! Hold a guest and drag to another seat.', 
+    'У двери ещё Подражатель. Он сядет на первое свободное место.': 'Another Copycat is at the door. He takes the first free seat.', 'Трудный вечер: два Подражателя, и каждому нужен свой сосед.': 'Hard dinner: two Copycats, and each needs the right neighbor.',
+    
+    'Большой стол: шесть мест, и Подражатель ждёт у двери.': 'A big table: six seats, and a Copycat at the door.', 
+    'Гостей можно пересаживать перед каждым блюдом.': 'You can move guests before every dish.',
+    'Пересаживай сколько хочешь, хоть перед каждым блюдом.': 'Move guests as much as you like, even before every dish.', 'Диетчица пропускает круг? Посади её в конец.': 'Is Miss Diet skipping a round? Seat her last.',
+    'Передышка. Сладкое будет первым и последним.': 'A breather. Sweets come first and last.', 'Сегодня пять блюд. Не копи остатки внизу.': 'Five dishes tonight. Do not let leftovers pile up.',
+    'Почти финал. Два Сладкоежки, а сладкое в начале и в конце.': 'Almost the finale. Two Sweet Tooths, and sweets only come first and last.',
+    'Вернуть ход, один раз за вечер': 'Undo a move, once per dinner', 'Подсказать ход': 'Suggest a move',
+    // онбординг пересадки
+    'Новое умение!': 'New skill!', 'Меняй гостей местами': 'Move guests around', 'Зажми гостя и перетащи': 'Hold a guest and drag', 'Остальные подвинутся сами': 'The others shift over', 'Можно в любой момент вечера': 'Any time during dinner', 'Попробовать': 'Try it',
+    'Бабушка сверху скоро наестся, и повторять будет не за кем.': 'The Granny on top will be full soon, with nobody left to copy.', 'Перетащи Подражателя вниз': 'Drag the Copycat down', 'Другая Бабушка подвинулась сама.': 'The other Granny shifted over.', 'Отпусти здесь': 'Drop here', 'Получилось!': 'You did it!', 'Места можно менять перед каждым блюдом.': 'You can move guests before every dish.',
+    // подсказки во время игры
+    'Выбери блюдо внизу.': 'Pick a dish below.', 'С кого начнём?': 'Who goes first?', 'Теперь начни с гостя в жёлтой рамке: {0}.': 'Now start with the guest in the yellow frame: {0}.', 'Теперь нажми на гостя, с которого начать.': 'Now tap the guest to start with.',
+    'Перетащи гостя в жёлтой рамке по стрелке.': 'Drag the guest in the yellow frame along the arrow.', 'Начни с гостя в жёлтой рамке: {0}.': 'Start with the guest in the yellow frame: {0}.', 'Выбери внизу блюдо с жёлтым ярлыком.': 'Pick the dish with the yellow label.',
+    'Отсюда уже не выиграть. Верни ход кнопкой справа.': "You can't win from here. Undo with the button on the right.", 'Отсюда уже не выиграть. Начни вечер заново, кнопка вверху справа.': "You can't win from here. Restart with the button at the top right.", 'Тут слишком много вариантов. Попробуй накормить Сноба первым.': 'Too many options here. Try feeding the Snob first.',
+    'Ход назад даётся один раз за вечер.': 'You get one undo per dinner.', 'Пока нечего возвращать.': 'Nothing to undo yet.', 'Ход вернули, больше отмен нет. {0}': 'Move undone, no more undos. {0}',
+    'Отпусти гостя на новом месте.': 'Drop the guest at a new place.', 
+    'Сначала выбери блюдо внизу, потом гостя.': 'Pick a dish below first, then a guest.', 'Внизу всё занято! Если за ход не доесть блюдо, новое некуда ставить.': 'No free spots below! Finish a dish this move or the next one has no place.', 'Никто не взял. Начни с другого гостя.': 'Nobody took any. Start with someone else.', 'Никто не взял. Выбери блюдо и начни с другого гостя.': 'Nobody took any. Pick a dish and start with someone else.', 'Осталось: {0}. {1}': '{0} left. {1}', 'Сытый гость ушёл, сел новый. {0}': 'A full guest left, a new one sat down. {0}', 'Съели целиком! {0}': 'All eaten! {0}',
+    'Эти блюда ещё готовятся. После каждого хода приносят одно.': 'These are still cooking. One arrives after each move.', 'Больше блюд не будет. Доедаем то, что осталось внизу.': 'No more dishes. Finish what is left below.',
+    'Так всех уже не накормить. Верни ход кнопкой справа.': "You can't feed everyone this way. Undo with the button on the right.", 'Так всех уже не накормить. Начни вечер заново.': "You can't feed everyone this way. Restart the dinner.",
+    'Вернулись туда, где ещё можно победить. Больше отмен нет. {0}': 'Back to where you can still win. No more undos. {0}', 'На место сытого садится {0}. {1}': 'A full guest left. New at the table: {0}. {1}', 
+    '{0} присоединится, когда кто-то за столом наестся.': '{0} will join when someone at the table gets full.', '{0} и {1} присоединятся, когда за столом кто-то наестся.': '{0} and {1} will join as guests at the table get full.', 'Первым сядет {0}.': '{0} sits down first.', 'Правило: {0}.': 'Rule: {0}.', 'Сегодня три блюда. После каждого хода кухня приносит новое.': 'Three dishes tonight. The kitchen brings a new one after each move.',
+    'Скромница не возьмёт последний кусок: оставь его другому.': 'Miss Shy never takes the last piece: leave it for someone else.', 'Сноб берёт, только если до него никто не взял.': 'The Snob takes one only if nobody took before him.', 'Подражателю нужно, чтобы взял сосед прямо перед ним.': 'The Copycat needs the guest right before him to take one.',
+    // победа и поражение
+    'Часть {0} пройдена!': 'Part {0} complete!', 'Дальше': 'Continue', 'Некуда ставить!': 'No room left!', 'Еда осталась': 'Food is left', ' и ': ' and ', '{0} ушли голодными.': '{0} left hungry.', '{0} ушла голодной.': '{0} left hungry.', '{0} ушёл голодным.': '{0} left hungry.', 'Ушли голодными: {0}.': 'Left hungry: {0}.', 'Привычка не дала взять кусок.': "Habit wouldn't let them take a piece.", 
+    
+    'Некуда ставить блюдо': 'No place for the dish', 'Больше никто не берёт': 'Nobody takes any more', 'Внизу три недоеденных блюда, а с кухни уже несут следующее.': 'Three unfinished dishes below, and the kitchen is bringing another.', 
+    // сладкоежка и знакомство
+    'Сладкоежка': 'Sweet Tooth', 'только сладкое': 'only sweets', 'Берёт только сладкое: пирог, торты и арбуз': "Takes only sweet dishes: pie, cakes and watermelon", 'Фу, несладкое!': 'Yuck, not sweet!', 'Сладкоежка ест только пирог, торты и арбуз.': "The Sweet Tooth eats only pie, cakes and watermelon.", 'Новый гость!': 'New guest!', 'Понятно!': 'Got it!', '{0} из {1}': '{0} of {1}', 'Берёт всегда, по одному куску': 'Always takes one piece', 'Съест и последний': 'Eats the last one too', 'Берёт один кусок': 'Takes one piece', 'Последний не возьмёт': 'Never takes the last one', 'Берёт, если он первый': 'Takes one if he goes first', 'После других не берёт': 'Never after someone else', 'Сосед взял, и он возьмёт': 'Neighbor takes, so does he', 'Сосед не взял, и он не станет': "Neighbor doesn't, neither does he", 'Берёт сразу два куска': 'Takes two pieces at once', 'Остался один? Возьмёт и его': 'Only one left? Takes it too', 'Берёт сладкое: пирог, торты, арбуз': "Takes sweets: pie, cakes, watermelon", 'Несладкое не берёт': "Nothing else", 'Остатки можно подать ещё раз. Начинай с того, кто голоден.': 'You can serve a dish again. Start with someone who is hungry.', 'Подражатель повторяет за соседом. Смотри, кто сидит перед ним.': 'The Copycat copies his neighbor. Check who sits right before him.', 'Обжора берёт по два куска. Следи, чтобы хватило остальным.': 'The Big Eater takes two at a time. Save some for the others.', 'Прибереги сладкое для Сладкоежки. Другое он не ест.': "Save the sweets for the Sweet Tooth. He eats nothing else.", 'Сладкое будет только в конце. Сначала накорми остальных.': 'The sweet dish comes last. Feed the others first.', 'Большой ужин: шесть мест, и ещё Сноб ждёт у двери.': 'Big dinner: six seats and a Snob at the door.', 'Трудный вечер: второе блюдо не для Сладкоежки.': 'Hard dinner: the second dish is not for the Sweet Tooth.', 'Два Сладкоежки, а сладкое только одно.': 'Two Sweet Tooths, but only one sweet dish.', 'Сначала три маленьких блюда, потом два больших.': 'First three small dishes, then two big ones.', 
+    // диетчица
+    'Диетчица': 'Miss Diet', 'берёт через круг': 'every other round', 'Берёт один кусок, а следующий круг пропускает': 'Takes one piece, then skips the next round', 'пропускает круг': 'skips this round', 'Этот пропущу!': "I'll skip this one!", 'Диетчица не берёт два круга подряд.': 'Miss Diet never takes two rounds in a row.', 'Следующий круг пропускает': 'Skips the next round', 'Диетчица не возьмёт два круга подряд. Дай ей передышку.': "Miss Diet won't take two rounds in a row. Give her a break.", 'Пока Диетчица пропускает круг, корми остальных.': 'While Miss Diet skips a round, feed the others.', 'Две Диетчицы. А Сладкоежка у двери ждёт последнего блюда.': 'Two Miss Diets. And the Sweet Tooth at the door waits for the last dish.',
+    // уровни
+    'Нажми на гостя, с которого начать. Блюдо пойдёт по часовой стрелке.': 'Tap the guest to start with. The dish goes clockwise.',
+    'Скромница не берёт последний кусок. Пусть его доест Бабушка.': 'Miss Shy never takes the last piece. Leave it for Granny.',
+    'Цифра: сколько ещё хочет гость. Остаток подай снова.': 'The number: pieces still wanted. Serve leftovers again.', 'Трёх кусков на всех не хватит. Решай, кто ест сейчас.': 'Three pieces are not enough for all. Decide who eats now.', 'Сноб берёт, только если блюдо начали с него.': 'The Snob takes only if the dish starts with him.', 'Сноб проще всего ест первым. Но иногда ему лучше подождать.': 'The Snob is easiest to feed first. But sometimes he should wait.', 'Скромницам нужно по три куска. Не заканчивай блюдо на них.': 'Each Miss Shy wants three. Do not let a dish end on them.', 'Трудный вечер: Дедушке нужны два последних куска из трёх.': 'Hard dinner: Grandpa needs two of the three last pieces.', 'Придёт Сноб. Подумай, кто перед ним окажется.': 'The Snob is coming. Think who will sit before him.', 'Трудный вечер: Бабушка придёт не сразу. Пока решай без неё.': 'Hard dinner: Granny comes later. Manage without her for now.', 'Большой стол: шесть гостей и пять блюд.': 'Big table: six guests and five dishes.', 'Сладкое подают только в начале. Не прозевай!': 'Sweets come only at the start. Do not miss them!', 'Двое ждут у двери. Кто быстрее освободит им место?': 'Two wait at the door. Who will free a seat first?', 'Пересаживай гостей, чтобы наелись все.': 'Swap seats so everyone gets fed.', 'Перетащи гостя вниз': 'Drag the guest down', 'Остальные подвинутся сами.': 'The others shift over.',
+    'Обжора быстро опустошает блюдо. Решай, когда его очередь.': 'The Big Eater empties a dish fast. Decide when it is his turn.', 'Подражателю нужен сосед, который возьмёт кусок.': 'The Copycat needs a neighbor who takes a piece.', 'Большой стол: шесть гостей и четыре блюда.': 'Big table: six guests and four dishes.', 'Обжора ждёт у двери. Освободи ему место.': 'The Big Eater waits at the door. Free a seat for him.', 'Диетчица ждёт у двери. Кто первым уступит ей место?': 'Miss Diet waits at the door. Who will free a seat first?', 'Сладкое только в конце. Сначала накорми остальных.': 'The only sweet dish comes last. Feed the others first.', 'Диетчице нужно три куска. Корми её через круг.': 'Miss Diet wants three. Feed her every other round.',
+    'Пересадка, один раз за вечер': 'Seat change, once per dinner', 'Все сидят как раньше. Можно пересадить другого гостя.': 'Everyone is back. You can move another guest.', 'Гости пересели. Подавай блюдо или верни их кнопкой справа.': 'Seats changed. Serve a dish or undo it on the right.', 'Зажми гостя и перетащи на другое место.': 'Hold a guest and drag to another seat.', 'Пересадить можно только до первого блюда.': 'You can move a guest only before the first dish.', 'Пересадка сегодня уже была.': 'You already moved a guest tonight.', 'Одна пересадка за вечер, до первого блюда.': 'One move per dinner, before the first dish.', 'Один раз, до первого блюда': 'Once, before the first dish', 'Подумай, кого пересадить до первого блюда.': 'Think who to move before the first dish.', 'Пересадка одна, и только до первого блюда. Сначала подумай.': 'One move, and only before the first dish. Think first.', 'Сладкое будет первым и последним. Не прозевай!': 'Sweets come first and last. Do not miss them!', 'Дедушка ждёт у двери. Он доест последние куски.': 'Grandpa waits at the door. He will finish the last pieces.', 'Диетчица пропускает круг. Подавай пока другим.': 'Miss Diet skips a round. Feed the others meanwhile.', 'Почти финал. Два Сладкоежки, и один ждёт у двери.': 'Almost the finale. Two Sweet Tooths, one still at the door.',
+    'Дедушке нужны три последних куска. Продумай заранее!': 'Grandpa needs three last pieces. Plan ahead!',
+    'Если внизу два блюда, подавай любое. Порядок решаешь ты!': 'Two dishes below? Serve either one. The order is up to you!',
+    'Новый гость: Сноб. Берёт, только если до него никто не взял.': 'New guest: Snob. Takes one only if nobody took before him.',
+    'Сноба проще всего накормить, если начать с него.': 'The easiest way to feed the Snob is to start with him.',
+    'Новый гость: Подражатель. Берёт, если взял сосед прямо перед ним.': 'New guest: Copycat. Takes one if the guest right before him took.',
+    'Если сосед перед Подражателем сыт, Подражатель останется голодным.': 'If the guest before the Copycat is full, the Copycat stays hungry.',
+    'Новый гость: Обжора. Берёт две порции, но не откажется и от одной.': 'New guest: Big Eater. Takes two pieces, but is fine with one too.',
+    'Два Подражателя рядом: первый взял, возьмёт и второй.': 'Two Copycats in a row: if the first takes, so does the second.',
+    'Кто-то ждёт у двери. Он сядет на место первого сытого гостя.': 'Someone is waiting at the door and will take the first free seat.',
+    'Трудный вечер: не оставляй Скромницам последний кусок.': "Hard dinner: don't leave the last piece to Miss Shy.",
+    'У двери ждёт Сноб. Подумай, чьё место он займёт.': 'A Snob is at the door. Think about whose seat he will take.',
+    'Передышка: две Бабушки и два Обжоры, все любят поесть.': 'A breather: two Grannies and two Big Eaters, all good eaters.',
+    'Большой ужин: шесть мест и ещё двое ждут у двери.': 'Big dinner: six seats and two more at the door.',
+    'Трудный вечер: Обжоре понадобятся два круга.': 'Hard dinner: the Big Eater needs two rounds.',
+    'Бабушек сегодня нет. Подумай, кто доест последний кусок.': 'No Grannies tonight. Think about who will eat the last piece.',
+    'Два Сноба. За один круг поест только один из них.': 'Two Snobs. Only one of them eats per round.',
+    'Подражатели снова рядом: возьмёт первый, возьмёт и второй.': 'Copycats side by side again: if one takes, so does the other.',
+    'Четыре маленьких блюда, а потом одно большое.': 'Four small dishes, then a big one.',
+    'Трудный вечер: шесть мест, и ещё двое ждут у двери.': 'Hard dinner: six seats and two more at the door.',
+    
+    
+    
+    'У двери ещё одна Бабушка. Подумай, куда она сядет.': 'Another Granny is at the door. Think about where she will sit.',
+    
+    'Передышка. Подражателей двое, а пересадка одна.': 'A breather. Two Copycats, but only one seat change.',
+    
+    
+    
+    'Последний и самый трудный вечер. Кубок уже рядом!': 'The last and hardest dinner. The cup is close!'
+  };
+  const KEY = 'pass-it-on-settings', cfg = { lang: phone(), sound: true, test: false };
+  // язык телефона: первый из списка, который игра знает; если ни одного нет, английский. Выбор в настройках важнее
+  function phone() { try { for (const l of navigator.languages || [navigator.language]) { if (/^ru\b/i.test(l)) return 'ru'; if (/^en\b/i.test(l)) return 'en'; } return 'en'; } catch (e) { return 'ru'; } }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { if (s.lang === 'en' || s.lang === 'ru') cfg.lang = s.lang; cfg.sound = s.sound !== false; cfg.test = s.test === true; } } catch (e) {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  const tr = (s, ...a) => (cfg.lang === 'en' && EN[s] || s).replace(/\{(\d)\}/g, (m, i) => a[i]);
+  // формы числа: count(3, ['ход', 'хода', 'ходов'], ['move', 'moves'])
+  const count = (n, ru, en) => n + ' ' + (cfg.lang === 'en' ? en[n === 1 ? 0 : 1] : ru[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 1 : 2]);
+  // надписи в разметке: data-t — текст, data-ta — подпись для alt или aria-label; ключом служит исходный русский текст
+  function page() {
+    document.documentElement.lang = cfg.lang; document.title = tr('Picky Guests');
+    document.querySelectorAll('[data-t]').forEach(e => { e.dataset.t = e.dataset.t || e.textContent; e.textContent = tr(e.dataset.t); });
+    document.querySelectorAll('[data-ta]').forEach(e => { const n = e.hasAttribute('alt') ? 'alt' : 'aria-label'; e.dataset.ta = e.dataset.ta || e.getAttribute(n); e.setAttribute(n, tr(e.dataset.ta)); });
+  }
+  root.I18N = { EN, cfg, keep, page }; root.tr = tr; root.count = count;
+})(typeof module === 'object' ? module.exports : window);
